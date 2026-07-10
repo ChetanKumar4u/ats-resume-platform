@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ATS Resume Optimizer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="app-rail" aria-label="Workspace sections">
+        <div class="brand-mark">
+          <span>ATS</span>
+          <strong>Lab</strong>
+        </div>
+        <nav class="rail-nav">
+          <button class="nav-button is-active" data-tab="workspace" type="button">Workspace</button>
+          <button class="nav-button" data-tab="report" type="button">Report</button>
+          <button class="nav-button" data-tab="versions" type="button">Versions</button>
+          <button class="nav-button" data-tab="templates" type="button">Templates</button>
+        </nav>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Resume Optimization Platform</p>
+            <h1>ATS Compatibility Workspace</h1>
+          </div>
+          <div class="topbar-actions">
+            <span id="saveStatus" class="save-status">Unsaved</span>
+            <button id="loadSampleButton" class="secondary-button" type="button">Load Sample</button>
+            <button id="saveVersionButton" class="secondary-button" type="button">Save Version</button>
+            <button id="analyzeButton" class="primary-button" type="button">Analyze</button>
+          </div>
+        </header>
+
+        <section id="workspace" class="tab-view is-active" aria-labelledby="workspace">
+          <div class="score-strip" aria-label="ATS compatibility score summary">
+            <article class="score-tile final-score-tile">
+              <span class="tile-label">Compatibility</span>
+              <strong id="finalScore">0</strong>
+              <span class="tile-unit">/100</span>
+            </article>
+            <article class="score-tile">
+              <span class="tile-label">Parser</span>
+              <strong id="parserScore">0</strong>
+              <span class="tile-unit">/25</span>
+            </article>
+            <article class="score-tile">
+              <span class="tile-label">Keywords</span>
+              <strong id="keywordScore">0</strong>
+              <span class="tile-unit">/25</span>
+            </article>
+            <article class="score-tile">
+              <span class="tile-label">Content</span>
+              <strong id="contentScore">0</strong>
+              <span class="tile-unit">/20</span>
+            </article>
+            <article class="score-tile">
+              <span class="tile-label">Readability</span>
+              <strong id="readabilityScore">0</strong>
+              <span class="tile-unit">/10</span>
+            </article>
+          </div>
+
+          <div class="workspace-grid">
+            <section class="panel resume-panel">
+              <div class="panel-heading">
+                <h2>Resume Builder</h2>
+                <button id="syncJsonButton" class="ghost-button" type="button">Sync JSON</button>
+              </div>
+
+              <div class="field-grid personal-grid">
+                <label>
+                  <span>Name</span>
+                  <input id="nameInput" autocomplete="name" />
+                </label>
+                <label>
+                  <span>Email</span>
+                  <input id="emailInput" autocomplete="email" />
+                </label>
+                <label>
+                  <span>Phone</span>
+                  <input id="phoneInput" autocomplete="tel" />
+                </label>
+                <label>
+                  <span>LinkedIn</span>
+                  <input id="linkedinInput" />
+                </label>
+                <label>
+                  <span>GitHub</span>
+                  <input id="githubInput" />
+                </label>
+                <label>
+                  <span>Target Role</span>
+                  <input id="targetRoleInput" />
+                </label>
+              </div>
+
+              <label class="field-block">
+                <span>Professional Summary</span>
+                <textarea id="summaryInput" rows="4"></textarea>
+              </label>
+
+              <label class="field-block">
+                <span>Skills</span>
+                <textarea id="skillsInput" rows="4"></textarea>
+              </label>
+
+              <label class="field-block">
+                <span>Experience Bullets</span>
+                <textarea id="experienceInput" rows="8"></textarea>
+              </label>
+
+              <div class="field-grid">
+                <label>
+                  <span>Education</span>
+                  <textarea id="educationInput" rows="4"></textarea>
+                </label>
+                <label>
+                  <span>Projects</span>
+                  <textarea id="projectsInput" rows="4"></textarea>
+                </label>
+              </div>
+
+              <div class="json-area">
+                <div class="panel-heading compact-heading">
+                  <h3>Resume JSON</h3>
+                  <button id="applyJsonButton" class="ghost-button" type="button">Apply JSON</button>
+                </div>
+                <textarea id="jsonInput" class="code-textarea" spellcheck="false" rows="12"></textarea>
+                <p id="jsonError" class="inline-error" aria-live="polite"></p>
+              </div>
+            </section>
+
+            <aside class="side-stack">
+              <section class="panel jd-panel">
+                <div class="panel-heading">
+                  <h2>Job Description</h2>
+                  <button id="clearJdButton" class="ghost-button" type="button">Clear</button>
+                </div>
+                <textarea id="jobDescriptionInput" rows="13"></textarea>
+                <div class="chip-zone">
+                  <h3>Extracted Keywords</h3>
+                  <div id="requiredSkills" class="chips"></div>
+                </div>
+              </section>
+
+              <section class="panel suggestions-panel">
+                <div class="panel-heading">
+                  <h2>Suggestions</h2>
+                  <button id="exportReportButton" class="ghost-button" type="button">Export</button>
+                </div>
+                <div id="suggestionsList" class="suggestion-list"></div>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section id="report" class="tab-view" aria-labelledby="report">
+          <div class="report-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <h2>Weighted Score</h2>
+                <button id="copyReportButton" class="ghost-button" type="button">Copy Report</button>
+              </div>
+              <div id="scoreBreakdown" class="breakdown-list"></div>
+            </section>
+            <section class="panel">
+              <h2>Keyword Coverage</h2>
+              <div class="split-keyword-grid">
+                <div>
+                  <h3>Matched</h3>
+                  <div id="matchedKeywords" class="chips"></div>
+                </div>
+                <div>
+                  <h3>Missing</h3>
+                  <div id="missingKeywords" class="chips warning-chips"></div>
+                </div>
+              </div>
+            </section>
+            <section class="panel wide-panel">
+              <h2>Recruiter Preview</h2>
+              <div id="recruiterPreview" class="resume-preview"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="versions" class="tab-view" aria-labelledby="versions">
+          <div class="panel">
+            <div class="panel-heading">
+              <h2>Resume Versions</h2>
+              <button id="saveNamedVersionButton" class="primary-button" type="button">Save Current</button>
+            </div>
+            <div id="versionsList" class="versions-list"></div>
+          </div>
+        </section>
+
+        <section id="templates" class="tab-view" aria-labelledby="templates">
+          <div class="template-layout">
+            <section class="panel template-controls">
+              <h2>Templates</h2>
+              <div id="templateOptions" class="template-options" role="radiogroup" aria-label="Resume templates"></div>
+              <button id="printResumeButton" class="primary-button full-width-button" type="button">Print PDF</button>
+            </section>
+            <section class="panel template-preview-panel">
+              <h2>Template Preview</h2>
+              <div id="templatePreview" class="print-sheet"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

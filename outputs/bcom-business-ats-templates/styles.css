@@ -1,0 +1,287 @@
+:root {
+  --page: #f4f5f7;
+  --ink: #17202a;
+  --muted: #5d6673;
+  --line: #d6dbe1;
+  --accent: #0f766e;
+  --paper: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.collection-shell {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.template-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #ffffff;
+  padding: 20px;
+}
+
+.brand p {
+  margin: 0 0 4px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.brand h1 {
+  margin: 0 0 18px;
+  font-size: 22px;
+  line-height: 1.16;
+}
+
+.template-card-list {
+  display: grid;
+  gap: 9px;
+}
+
+.template-card {
+  width: 100%;
+  min-height: 72px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfcfd;
+  color: var(--ink);
+  padding: 11px;
+  text-align: left;
+}
+
+.template-card strong,
+.template-card span {
+  display: block;
+}
+
+.template-card span {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.template-card.is-active {
+  border-color: var(--accent);
+  background: #eaf7f5;
+}
+
+.download-box {
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.download-box a,
+.screen-toolbar a {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.template-stage {
+  padding: 24px;
+}
+
+.screen-note,
+.screen-toolbar {
+  width: min(100%, 850px);
+  margin: 0 auto 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 12px 14px;
+}
+
+.screen-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.screen-toolbar button {
+  min-height: 36px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent);
+  color: #ffffff;
+  padding: 8px 12px;
+  font-weight: 700;
+}
+
+.template-pane {
+  display: none;
+}
+
+.template-pane.is-active {
+  display: block;
+}
+
+.page-shell {
+  padding: 24px;
+}
+
+.resume-template {
+  width: min(100%, 850px);
+  min-height: 1100px;
+  margin: 0 auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 54px 58px;
+  box-shadow: 0 18px 45px rgba(31, 41, 55, 0.08);
+}
+
+.resume-heading {
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--ink);
+  text-align: center;
+}
+
+.resume-heading h1 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.12;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.resume-heading p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.resume-section {
+  margin-top: 16px;
+}
+
+.resume-section h2 {
+  margin: 0 0 7px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 4px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.resume-section p {
+  margin: 0 0 7px;
+}
+
+.resume-section ul {
+  margin: 0 0 0 18px;
+  padding: 0;
+}
+
+.resume-section li {
+  margin-bottom: 5px;
+  padding-left: 2px;
+}
+
+.placeholder,
+.name-placeholder,
+.target-placeholder {
+  outline: 0;
+}
+
+.placeholder:focus,
+.name-placeholder:focus,
+.target-placeholder:focus {
+  background: #fff7d6;
+  box-shadow: 0 0 0 2px #facc15;
+}
+
+@media (max-width: 900px) {
+  .collection-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .template-sidebar {
+    position: static;
+    height: auto;
+  }
+
+  .resume-template {
+    padding: 34px 24px;
+  }
+
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0.55in;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+    font-size: 10.8pt;
+    line-height: 1.35;
+  }
+
+  .screen-only,
+  .screen-toolbar,
+  .template-sidebar,
+  .screen-note,
+  .template-pane:not(.is-active) {
+    display: none !important;
+  }
+
+  .collection-shell,
+  .template-stage,
+  .page-shell,
+  .template-pane.is-active {
+    display: block;
+    padding: 0;
+  }
+
+  .resume-template {
+    width: auto;
+    min-height: auto;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .resume-heading {
+    break-inside: avoid;
+  }
+
+  .resume-section {
+    break-inside: avoid;
+  }
+
+}
